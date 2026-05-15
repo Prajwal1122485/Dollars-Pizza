@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar's Pizza – Hot. Fresh. Irresistible.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9B1B1B;
+    --red-dark: #6B0000;
+    --red-light: #C0392B;
+    --cream: #FDF6EC;
+    --beige: #F5E6D0;
+    --warm-white: #FFFAF4;
+    --charcoal: #1A1208;
+    --gray: #6B6252;
+    --light-gray: #E8DDD0;
+    --gold: #D4A843;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── PRELOADER ─── */
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--charcoal);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  .loader-pizza {
+    font-size: 50px;
+    animation: spinBounce 1.5s infinite ease-in-out;
+  }
+  .loader-text {
+    color: var(--gold); font-family: var(--font-display);
+    margin-top: 15px; font-style: italic; letter-spacing: 1px;
+    animation: pulseText 1.5s infinite;
+  }
+  @keyframes spinBounce {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+  }
+  @keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .preloader-hidden { opacity: 0; visibility: hidden; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 10px; }
+
+  /* ─── NAVBAR (Glassmorphism) ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5%;
+    height: 70px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26, 18, 8, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 15px rgba(155,27,27,0.5);
+  }
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(253,246,236,0.85);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); text-shadow: 0 0 8px rgba(212,168,67,0.4); }
+  .nav-cta {
+    background: var(--red);
+    color: var(--cream) !important;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { 
+    background: var(--red-light) !important; 
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 15px rgba(155,27,27,0.4);
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(155,27,27,0.35) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(212,168,67,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #0e0905 0%, #1a1208 40%, #2a1510 100%);
+  }
+  /* Decorative pizza circle art */
+  .hero-pizza-art {
+    position: absolute; right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: min(620px, 55vw);
+    height: min(620px, 55vw);
+    opacity: 0.92;
+    animation: slowSpin 40s linear infinite;
+  }
+  @keyframes slowSpin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 5% 80px;
+    max-width: 660px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,168,67,0.12);
+    border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    backdrop-filter: blur(4px);
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.02;
+    color: var(--cream);
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red-light);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: rgba(253,246,236,0.8);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 36px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.25s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--cream);
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(155,27,27,0.45);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(155,27,27,0.65);
+  }
+  .btn-outline {
+    background: rgba(253,246,236,0.05);
+    backdrop-filter: blur(10px);
+    color: var(--cream);
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid rgba(253,246,236,0.3);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgba(253,246,236,0.15);
+    transform: translateY(-2px);
+  }
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 10px;
+    animation: fadeUp 0.6s 0.45s ease both;
+    background: rgba(0,0,0,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+  }
+  .hero-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .hero-rating-text { color: rgba(253,246,236,0.7); font-size: 0.85rem; }
+  .hero-rating strong { color: var(--cream); }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(253,246,236,0.4);
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    animation: fadeUp 0.6s 0.7s ease both;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 44px;
+    background: linear-gradient(to bottom, rgba(253,246,236,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3; transform: scaleY(1);} 50%{opacity:1; transform: scaleY(1.2);} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── QUICK ACTION BAR ─── */
+  #quick-bar {
+    background: rgba(155, 27, 27, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0;
+    position: sticky; top: 70px; z-index: 900;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .quick-bar-inner {
+    display: flex;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .quick-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 14px 10px;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer; border-top: none; border-bottom: none; border-left: none;
+    background: transparent;
+  }
+  .quick-btn:last-child { border-right: none; }
+  .quick-btn:hover { background: rgba(0,0,0,0.2); }
+  .quick-btn svg { flex-shrink: 0; }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 96px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--red);
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 28px; height: 2px;
+    background: var(--red);
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 18px;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.75;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--charcoal);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  .about-visual-inner {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 35% 40%, rgba(155,27,27,0.6) 0%, transparent 55%),
+      radial-gradient(circle at 75% 70%, rgba(212,168,67,0.25) 0%, transparent 45%),
+      linear-gradient(160deg, #2a1510 0%, #1a1208 60%, #0e0905 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-badge-float {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 130px; height: 130px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--cream);
+    box-shadow: 0 10px 40px rgba(155,27,27,0.5);
+    text-align: center;
+    line-height: 1.2;
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .about-badge-float .num { font-family: var(--font-display); font-size: 2rem; font-weight: 900; }
+  .about-badge-float .lbl { font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; opacity: 0.85; text-transform: uppercase; }
+  .about-stats {
+    display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap;
+  }
+  .about-stat-item .val {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--red); line-height: 1;
+  }
+  .about-stat-item .stat-lbl {
+    font-size: 0.85rem; color: var(--gray);
+    font-weight: 500; margin-top: 5px;
+  }
+  .about-divider { width: 1px; background: var(--red-light); opacity: 0.3; }
+
+  /* ─── MENU ─── */
+  #menu { background: var(--warm-white); }
+  .menu-header { max-width: 1100px; margin: 0 auto 48px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .menu-header .section-desc { text-align: center; }
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 32px;
+  }
+  .menu-tab {
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: 1.5px solid var(--light-gray);
+    background: var(--cream);
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--gray); cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-body);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(155,27,27,0.2);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--cream);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(26,18,8,0.08);
+  }
+  .menu-card-img {
+    height: 190px;
+    background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  .menu-card-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .menu-card-veg {
+    position: absolute; top: 12px; right: 12px;
+    width: 22px; height: 22px;
+    border: 2px solid;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.9);
+  }
+  .veg { border-color: #27ae60; }
+  .veg::after { content: '●'; color: #27ae60; font-size: 10px; }
+  .non-veg { border-color: #c0392b; }
+  .non-veg::after { content: '●'; color: #c0392b; font-size: 10px; }
+  .menu-card-body { padding: 22px; }
+  .menu-card-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 8px;
+  }
+  .menu-card-desc {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.55; margin-bottom: 18px;
+    min-height: 40px;
+  }
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 15px; border-top: 1px dashed var(--light-gray);
+  }
+  .menu-price {
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--red);
+  }
+  .menu-price span { font-size: 0.8rem; font-weight: 400; color: var(--gray); margin-left: 2px; }
+  .menu-add-btn {
+    width: 38px; height: 38px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream);
+    font-size: 1.4rem; line-height: 1;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    box-shadow: 0 4px 10px rgba(155,27,27,0.3);
+  }
+  .menu-add-btn:hover { background: var(--red-light); transform: scale(1.1); }
+
+  /* Food visuals using CSS Gradients & Emojis */
+  .food-visual-pizza {
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #c0392b 0%, #8B0000 35%, #5a0000 65%, #2a1510 100%);
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .food-visual-pizza::before { content: '🍕'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-pizza::before { transform: scale(1.1) rotate(5deg); }
+
+  .food-visual-sandwich { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #d4a843 0%, #a07830 40%, #5a3a10 100%); display: flex; align-items: center; justify-content: center; }
+  .food-visual-sandwich::before { content: '🥪'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-sandwich::before { transform: scale(1.1) rotate(-5deg); }
+
+  .food-visual-snack { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #e67e22 0%, #a04010 40%, #3a1a08 100%); display: flex; align-items: center; justify-content: center; }
+  .food-visual-snack::before { content: '🍟'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-snack::before { transform: scale(1.1); }
+
+  .food-visual-bev { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #2980b9 0%, #1a5a80 40%, #0a2030 100%); display: flex; align-items: center; justify-content: center; }
+  .food-visual-bev::before { content: '🥤'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-bev::before { transform: scale(1.1) rotate(5deg); }
+
+  .food-visual-burger { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #c0392b 0%, #8B0000 35%, #5a0000 65%, #2a1510 100%); display: flex; align-items: center; justify-content: center; }
+  .food-visual-burger::before { content: '🍔'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-burger::before { transform: scale(1.1); }
+
+  .food-visual-garlic { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #f39c12 0%, #c07820 40%, #5a3010 100%); display: flex; align-items: center; justify-content: center; }
+  .food-visual-garlic::before { content: '🥖'; font-size: 80px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+  .menu-card:hover .food-visual-garlic::before { transform: scale(1.1); }
+
+  /* ─── WHY CHOOSE US (Glassmorphism theme) ─── */
+  #why { background: var(--charcoal); padding: 96px 5%; position: relative; overflow: hidden; }
+  #why::before {
+    content:''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(155,27,27,0.05), transparent 60%);
+    animation: rotateBg 60s linear infinite; z-index: 0;
+  }
+  @keyframes rotateBg { 100% { transform: rotate(360deg); } }
+  #why .section-label, #why h2, #why .why-grid { position: relative; z-index: 1; }
+  #why .section-label { color: var(--gold); }
+  #why .section-label::before { background: var(--gold); }
+  #why h2.section-title { color: var(--cream); }
+  
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1100px; margin: 52px auto 0;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(155,27,27,0.2), transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .why-card:hover::before { opacity: 1; }
+  .why-card:hover {
+    border-color: rgba(212,168,67,0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  }
+  .why-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    transition: transform 0.3s;
+  }
+  .why-card:hover .why-icon { transform: scale(1.15) rotate(5deg); }
+  .why-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--cream);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .why-card p {
+    font-size: 0.9rem;
+    color: rgba(253,246,236,0.6);
+    line-height: 1.6;
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--beige); }
+  .reviews-header-row {
+    display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    max-width: 1100px; margin: 0 auto 48px;
+  }
+  .rating-big {
+    display: flex; align-items: center; gap: 24px;
+    background: var(--cream); padding: 20px 30px; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+  .rating-num {
+    font-family: var(--font-display);
+    font-size: 5rem; font-weight: 900;
+    color: var(--red); line-height: 1;
+  }
+  .rating-stars-big { color: var(--gold); font-size: 1.6rem; letter-spacing: 3px; }
+  .rating-count { font-size: 0.95rem; color: var(--gray); margin-top: 6px; font-weight: 500; }
+  .trust-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red);
+    color: var(--cream);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .review-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(26,18,8,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.02);
+  }
+  .review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(26,18,8,0.08);
+  }
+  .review-quote {
+    font-size: 4rem; line-height: 1;
+    color: var(--red); opacity: 0.15;
+    font-family: Georgia, serif;
+    position: absolute; top: 10px; right: 24px;
+  }
+  .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text {
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .review-author { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream);
+    font-weight: 700; font-size: 1rem;
+  }
+  .review-author-name { font-weight: 700; font-size: 0.95rem; color: var(--charcoal); }
+  .review-author-tag { font-size: 0.8rem; color: var(--gray); margin-top: 2px;}
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    background: var(--charcoal);
+    padding: 96px 5%;
+  }
+  #gallery .section-label { color: var(--gold); }
+  #gallery .section-label::before { background: var(--gold); }
+  #gallery h2.section-title { color: var(--cream); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 240px);
+    gap: 16px;
+    max-width: 1100px; margin: 48px auto 0;
+  }
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .gallery-item:hover { transform: scale(1.03); z-index: 2; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(60px, 8vw, 100px);
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover .gallery-inner { transform: scale(1.1); }
+  .g1 { background: radial-gradient(circle at 40% 40%, #8B0000, #2a0a08); }
+  .g2 { background: radial-gradient(circle at 60% 40%, #c0392b, #5a1010); }
+  .g3 { background: radial-gradient(circle at 50% 50%, #d4a843, #5a3a10); }
+  .g4 { background: radial-gradient(circle at 40% 60%, #e67e22, #3a1808); }
+  .g5 { background: radial-gradient(circle at 60% 50%, #c0392b, #4a0808); }
+  .g6 { background: radial-gradient(circle at 50% 40%, #27ae60, #0a3018); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26, 18, 8, 0.7);
+    backdrop-filter: blur(3px);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-overlay span {
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 2px solid rgba(212,168,67,0.8);
+    padding: 10px 24px; border-radius: 30px;
+    transform: translateY(10px);
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay span { transform: translateY(0); }
+
+  /* ─── FAQ / ACCORDION ─── */
+  #faq { background: var(--warm-white); padding: 96px 5%; }
+  .faq-container { max-width: 800px; margin: 40px auto 0; }
+  .faq-item {
+    background: var(--cream);
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--light-gray);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 20px 24px;
+    font-size: 1.05rem; font-weight: 600; color: var(--charcoal);
+    cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-display);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+'; color: var(--red); font-size: 1.5rem; font-weight: 300; transition: transform 0.3s;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p {
+    padding: 0 24px 20px; color: var(--gray); font-size: 0.95rem; line-height: 1.6;
+  }
+
+  /* ─── FEATURES ─── */
+  #features { background: var(--cream); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    max-width: 1100px; margin: 52px auto 0;
+  }
+  .feature-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 36px 28px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: 18px;
+    border: 1px solid var(--light-gray);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease-in-out;
+  }
+  .feature-card:hover { border-color: rgba(155,27,27,0.25); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(26,18,8,0.08); }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .feature-icon {
+    width: 60px; height: 60px;
+    background: rgba(155,27,27,0.08);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: var(--red);
+  }
+  .feature-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--charcoal); }
+  .feature-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+  /* ─── CTA SECTION ─── */
+  #cta-section {
+    background: var(--red);
+    padding: 100px 5%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(0,0,0,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,0,0,0.2) 0%, transparent 60%);
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  #cta-section .section-label { color: rgba(253,246,236,0.8); justify-content: center; }
+  #cta-section .section-label::before { background: rgba(253,246,236,0.5); }
+  #cta-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--cream);
+    line-height: 1.15; margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  #cta-section h2 em { font-style: italic; color: var(--gold); }
+  #cta-section p { color: rgba(253,246,236,0.85); font-size: 1.1rem; margin-bottom: 40px; font-weight: 300; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--cream);
+    color: var(--red);
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body);
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.35); background: #fff; }
+  .btn-outline-white {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    color: var(--cream);
+    padding: 15px 38px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid rgba(253,246,236,0.5);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body);
+  }
+  .btn-outline-white:hover { border-color: var(--cream); background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .cta-note { margin-top: 24px; color: rgba(253,246,236,0.6); font-size: 0.85rem; letter-spacing: 1px; }
+
+  /* ─── LOCATION & CONTACT FORM ─── */
+  #location { background: var(--warm-white); }
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px; align-items: start;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .location-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem; margin-bottom: 8px; color: var(--charcoal);
+  }
+  .location-info .sub { color: var(--gray); font-size: 1rem; margin-bottom: 36px; line-height: 1.6; }
+  .info-item {
+    display: flex; gap: 16px;
+    margin-bottom: 26px; align-items: flex-start;
+  }
+  .info-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(155,27,27,0.08);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; color: var(--red);
+  }
+  .info-item-text .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-item-text .value { font-size: 1rem; color: var(--charcoal); line-height: 1.5; font-weight: 500; }
+  .info-item-text a { color: var(--red); text-decoration: none; font-weight: 600; }
+  .info-item-text a:hover { text-decoration: underline; }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 6px; width: 100%; max-width: 250px;
+  }
+  .hours-row .day { font-size: 0.9rem; color: var(--gray); }
+  .hours-row .time { font-size: 0.9rem; font-weight: 600; color: var(--charcoal); }
+  .open-now {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(39,174,96,0.1);
+    color: #1a8a4a;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 12px;
+  }
+  .open-dot { width: 8px; height: 8px; background: #27ae60; border-radius: 50%; animation: pulse-dot 1.5s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  
+  .location-right { display: flex; flex-direction: column; gap: 30px; }
+  .location-map-box {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--charcoal);
+    height: 300px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #1a2030 0%, #0d1520 100%);
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+  }
+  .map-grid {
+    position: absolute; inset: 0; opacity: 0.12;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-pin {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    animation: pinBounce 2s ease-in-out infinite;
+  }
+  @keyframes pinBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .map-pin-head {
+    width: 48px; height: 48px;
+    background: var(--red);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(155,27,27,0.5);
+  }
+  .map-pin-head span { transform: rotate(45deg); font-size: 1.3rem; }
+  .map-pin-line { width: 2px; height: 20px; background: var(--red); }
+  .map-label {
+    position: relative; z-index: 1;
+    background: rgba(253,246,236,0.95);
+    color: var(--charcoal);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.82rem; font-weight: 600;
+    text-align: center; line-height: 1.4;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .map-actions {
+    position: absolute; bottom: 20px; right: 20px; left: 20px;
+    display: flex; gap: 10px;
+  }
+  .map-btn {
+    flex: 1;
+    background: rgba(253,246,236,0.95);
+    color: var(--charcoal);
+    border: none; cursor: pointer; padding: 12px;
+    border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+    font-family: var(--font-body); transition: all 0.2s;
+    text-decoration: none; text-align: center; display: block;
+  }
+  .map-btn:hover { background: var(--red); color: var(--cream); }
+  .map-btn.primary-map { background: var(--red); color: var(--cream); }
+  .map-btn.primary-map:hover { background: var(--red-light); }
+
+  /* Contact Form inside Location */
+  .contact-form-box {
+    background: var(--cream);
+    padding: 30px; border-radius: 20px;
+    border: 1px solid var(--light-gray);
+  }
+  .contact-form-box h4 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 20px; color: var(--charcoal); }
+  .form-group { margin-bottom: 15px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 14px 16px;
+    border: 1px solid var(--light-gray); border-radius: 10px;
+    background: var(--warm-white); font-family: var(--font-body);
+    font-size: 0.95rem; color: var(--charcoal); transition: border 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--red); }
+  .form-group textarea { height: 100px; resize: none; }
+  .btn-submit {
+    width: 100%; background: var(--charcoal); color: var(--cream);
+    padding: 14px; border: none; border-radius: 10px;
+    font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s;
+    font-family: var(--font-body);
+  }
+  .btn-submit:hover { background: var(--red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0e0905;
+    padding: 80px 5% 32px;
+    border-top: 1px solid rgba(253,246,236,0.06);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px; margin: 0 auto;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(253,246,236,0.08);
+  }
+  .footer-brand .logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .footer-brand .logo-circle {
+    width: 46px; height: 46px;
+    background: var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .footer-brand .logo-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--cream); font-weight: 700;
+  }
+  .footer-brand .logo-name span { color: var(--gold); }
+  .footer-tagline { color: rgba(253,246,236,0.6); font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; max-width: 340px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(253,246,236,0.8);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .social-btn:hover { background: var(--red); color: var(--cream); border-color: var(--red); transform: translateY(-3px); }
+  .footer-col h4 {
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    color: rgba(253,246,236,0.6);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); padding-left: 5px; }
+  .footer-contact-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+  .footer-contact-item .ico { color: var(--red); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .footer-contact-item span { color: rgba(253,246,236,0.7); font-size: 0.95rem; line-height: 1.5; }
+  .footer-contact-item a { color: rgba(253,246,236,0.7); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+  .footer-contact-item a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1100px; margin: 32px auto 0;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { color: rgba(253,246,236,0.4); font-size: 0.85rem; }
+  .footer-bottom .made { color: rgba(253,246,236,0.3); font-size: 0.85rem; }
+
+  /* ─── MODAL (Glassmorphism Order Menu) ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+  .modal-content {
+    background: rgba(253, 246, 236, 0.95);
+    padding: 40px; border-radius: 24px;
+    width: 90%; max-width: 400px; text-align: center;
+    position: relative;
+    transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(0,0,0,0.05); border: none; width: 32px; height: 32px;
+    border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--charcoal);
+    display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.1); }
+  .modal-content h3 { font-family: var(--font-display); font-size: 1.8rem; color: var(--charcoal); margin-bottom: 10px; }
+  .modal-content p { color: var(--gray); font-size: 0.95rem; margin-bottom: 24px; }
+  .modal-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 14px; border-radius: 12px;
+    font-size: 1rem; font-weight: 600; text-decoration: none; margin-bottom: 12px;
+    transition: all 0.2s; font-family: var(--font-body);
+  }
+  .btn-wa { background: #25D366; color: #fff; box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+  .btn-wa:hover { background: #20BD5A; transform: translateY(-2px); }
+  .btn-phone { background: var(--charcoal); color: var(--cream); }
+  .btn-phone:hover { background: #000; transform: translateY(-2px); }
+
+  /* ─── MOBILE NAV DRAWER ─── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 1500;
+    background: rgba(14,9,5,0.98);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 32px;
+    transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); transform: scale(1.05); }
+  .mobile-close {
+    position: absolute; top: 30px; right: 30px;
+    background: rgba(255,255,255,0.1); border: none; cursor: pointer;
+    color: var(--cream); font-size: 1.5rem; width: 44px; height: 44px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { max-width: 500px; margin: 0 auto; aspect-ratio: 4/3; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item.wide { grid-column: span 1; }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery-grid .gallery-item { height: 200px; }
+    .location-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-brand { grid-column: span 2; }
+    nav .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .hero-content { padding: 100px 5% 60px; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-sub { margin: 0 auto 36px; }
+    .footer-top { grid-template-columns: 1fr; gap: 30px; }
+    .footer-brand { grid-column: span 1; }
+    .hero-pizza-art { display: none; }
+    .reviews-header-row { flex-direction: column; align-items: flex-start; gap: 20px;}
+    .rating-big { width: 100%; justify-content: center; }
+  }
+
+  /* ─── ANIMATED ENTRANCE ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ─── PRELOADER ─── -->
+<div id="preloader">
+  <div class="loader-pizza">🍕</div>
+  <div class="loader-text">Dollar's Pizza</div>
+</div>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#location" onclick="toggleMenu()">Find Us</a>
+  <a href="#" onclick="toggleMenu(); openModal();" style="color:var(--gold)">📞 Order Now</a>
+</div>
+
+<!-- ─── ORDER MODAL ─── -->
+<div id="orderModal" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Hungry? Let's fix it.</h3>
+    <p>Choose your preferred way to order. We prepare everything fresh!</p>
+    <a href="https://wa.me/919535583925?text=Hi! I'd like to check the menu and place an order." target="_blank" class="modal-btn btn-wa">
+      💬 Order via WhatsApp
+    </a>
+    <a href="tel:+919535583925" class="modal-btn btn-phone">
+      📞 Call +91 95355 83925
+    </a>
+  </div>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Dollar's <span>Pizza</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><button class="nav-cta" style="border:none; cursor:pointer; font-family:inherit; font-size:inherit;" onclick="openModal()">📞 Order Now</button></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative pizza SVG art -->
+  <svg class="hero-pizza-art" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="230" fill="none" stroke="rgba(155,27,27,0.25)" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <circle cx="250" cy="250" r="200" fill="rgba(155,27,27,0.08)" stroke="rgba(155,27,27,0.2)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="185" fill="rgba(155,27,27,0.18)"/>
+    <line x1="250" y1="65" x2="250" y2="435" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+    <line x1="90" y1="155" x2="410" y2="345" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+    <line x1="90" y1="345" x2="410" y2="155" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+    <circle cx="250" cy="180" r="12" fill="rgba(192,57,43,0.5)"/>
+    <circle cx="310" cy="240" r="9" fill="rgba(192,57,43,0.4)"/>
+    <circle cx="200" cy="270" r="11" fill="rgba(192,57,43,0.45)"/>
+    <circle cx="280" cy="300" r="8" fill="rgba(212,168,67,0.4)"/>
+    <circle cx="220" cy="200" r="7" fill="rgba(212,168,67,0.35)"/>
+    <circle cx="290" cy="180" r="10" fill="rgba(192,57,43,0.35)"/>
+    <circle cx="180" cy="320" r="9" fill="rgba(212,168,67,0.3)"/>
+    <circle cx="320" cy="310" r="11" fill="rgba(192,57,43,0.4)"/>
+    <circle cx="250" cy="250" r="18" fill="rgba(212,168,67,0.3)" stroke="rgba(212,168,67,0.4)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="245" fill="none" stroke="rgba(155,27,27,0.08)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="260" fill="none" stroke="rgba(155,27,27,0.05)" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Bailhongal's Favorite Since Day One</div>
+    <h1 class="hero-title">
+      Hot. Fresh.<br>
+      <em>Irresistible.</em>
+    </h1>
+    <p class="hero-sub">Your favorite spot in Bailhongal for cheesy pizzas, crispy snacks & quick bites that hit different — every single time.</p>
+    <div class="hero-actions">
+      <button onclick="openModal()" class="btn-primary">📞 Order Now</button>
+      <a href="#menu" class="btn-outline">🍕 View Menu</a>
+    </div>
+    <div class="hero-rating">
+      <span class="hero-stars">★★★★</span>
+      <span class="hero-rating-text"><strong>3.9</strong> · 242 Reviews · Loved by Locals</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── QUICK ACTION BAR ─── -->
+<div id="quick-bar">
+  <div class="quick-bar-inner">
+    <a href="tel:+919535583925" class="quick-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.22 6.22l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="https://maps.google.com/?q=Dollar's+Pizza+Bailhongal+Karnataka" target="_blank" class="quick-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Get Directions
+    </a>
+    <a href="https://wa.me/919535583925?text=Hi! I'd like to place an order" target="_blank" class="quick-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.55 4.11 1.507 5.847L.057 23.5l5.784-1.517A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.66-.491-5.197-1.351l-.373-.222-3.434.9.916-3.344-.243-.386A9.937 9.937 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      WhatsApp Order
+    </a>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label reveal">Our Story</div>
+      <h2 class="section-title reveal reveal-delay-1">Where Every Bite<br>Feels Like Home</h2>
+      <p class="section-desc reveal reveal-delay-2">
+        Nestled in the heart of Bailhongal, Dollar's Pizza is your neighbourhood comfort station. We believe great food doesn't have to cost a fortune — just a little heart. From our hand-stretched pizzas loaded with toppings to our quick snacks and global bites, everything we serve is made to satisfy.
+      </p>
+      <p class="section-desc reveal reveal-delay-3" style="margin-top:14px">
+        Whether you're swinging by after college, catching up with family, or just craving something hot — our doors (and kitchen) are always open. Dine in, take away, or get it delivered — we've got you covered.
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div class="about-stat-item">
+          <div class="val">242+</div>
+          <div class="stat-lbl">Happy Reviews</div>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-stat-item">
+          <div class="val">3.9★</div>
+          <div class="stat-lbl">Average Rating</div>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-stat-item">
+          <div class="val">10 PM</div>
+          <div class="stat-lbl">Open Till</div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-visual-inner">
+          <svg width="240" height="240" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" opacity="0.6">
+            <circle cx="100" cy="100" r="80" fill="rgba(155,27,27,0.3)" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="65" fill="rgba(155,27,27,0.2)"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <line x1="30" y1="55" x2="170" y2="145" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <line x1="30" y1="145" x2="170" y2="55" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <circle cx="100" cy="60" r="8" fill="rgba(192,57,43,0.7)"/>
+            <circle cx="130" cy="100" r="6" fill="rgba(212,168,67,0.6)"/>
+            <circle cx="80" cy="115" r="7" fill="rgba(192,57,43,0.6)"/>
+            <circle cx="115" cy="125" r="5" fill="rgba(212,168,67,0.5)"/>
+            <circle cx="100" cy="100" r="12" fill="rgba(212,168,67,0.4)"/>
+            <text x="100" y="155" text-anchor="middle" fill="rgba(253,246,236,0.6)" font-family="Georgia,serif" font-size="12" font-style="italic">Crafted with love</text>
+          </svg>
+        </div>
+        <div class="about-badge-float">
+          <span class="num">🍕</span>
+          <span class="lbl">Local<br>Favourite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENU ─── -->
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-label reveal">Our Menu</div>
+    <h2 class="section-title reveal reveal-delay-1">Made Fresh,<br>Priced Right</h2>
+    <p class="section-desc reveal reveal-delay-2">From cheesy pizzas to crispy snacks — everything is made to order and priced for everyday indulgence.</p>
+    <div class="menu-tabs reveal reveal-delay-3">
+      <button class="menu-tab active" onclick="filterMenu(this,'all')">All Items</button>
+      <button class="menu-tab" onclick="filterMenu(this,'pizza')">🍕 Pizzas</button>
+      <button class="menu-tab" onclick="filterMenu(this,'sandwich')">🥪 Sandwiches & Bread</button>
+      <button class="menu-tab" onclick="filterMenu(this,'snack')">🍟 Snacks</button>
+      <button class="menu-tab" onclick="filterMenu(this,'bev')">🥤 Beverages</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- PIZZAS -->
+    <div class="menu-card reveal" data-cat="pizza">
+      <div class="menu-card-img">
+        <div class="food-visual-pizza" style="background:radial-gradient(circle at 50% 50%, #27ae60 0%, #1a5a30 40%, #0a2a10 100%)"></div>
+        <span class="menu-card-badge">⭐ Bestseller</span>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Margherita Classic</div>
+        <div class="menu-card-desc">The ultimate classic. 100% mozzarella cheese on our signature fresh hand-tossed base.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹120 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-1" data-cat="pizza">
+      <div class="menu-card-img">
+        <div class="food-visual-pizza"></div>
+        <span class="menu-card-veg non-veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Classic Chicken Pizza</div>
+        <div class="menu-card-desc">Tender chicken chunks, bell peppers, and mozzarella on a crispy crust.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹180 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-2" data-cat="pizza">
+      <div class="menu-card-img">
+        <div class="food-visual-pizza" style="background:radial-gradient(circle at 50% 50%, #27ae60 0%, #1a5a30 40%, #0a2a10 100%)"></div>
+        <span class="menu-card-badge" style="background:var(--red); color:white;">🌿 Farm Fresh</span>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Farmhouse Special</div>
+        <div class="menu-card-desc">Loaded with crisp capsicum, juicy tomatoes, mushrooms, onions, and extra cheese.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹170 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="pizza">
+      <div class="menu-card-img">
+        <div class="food-visual-pizza"></div>
+        <span class="menu-card-veg non-veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pepperoni Spicy</div>
+        <div class="menu-card-desc">Bold pepperoni slices, jalapeños, and chilli flakes for those who love heat.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹200 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANDWICHES & BREADS -->
+    <div class="menu-card reveal reveal-delay-1" data-cat="sandwich">
+      <div class="menu-card-img">
+        <div class="food-visual-sandwich"></div>
+        <span class="menu-card-badge">🔥 Hot Pick</span>
+        <span class="menu-card-veg non-veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Grilled Club Sandwich</div>
+        <div class="menu-card-desc">Triple-decker goodness with grilled chicken, cheese, and fresh veggies.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹90 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-2" data-cat="sandwich">
+      <div class="menu-card-img">
+        <div class="food-visual-sandwich" style="background:radial-gradient(circle at 50% 50%, #27ae60 0%, #1a5a30 40%, #0a2a10 100%)"></div>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Paneer Tikka Sandwich</div>
+        <div class="menu-card-desc">Smoky paneer chunks with tandoori mayo and onions grilled to perfection.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹80 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="sandwich">
+      <div class="menu-card-img">
+        <div class="food-visual-garlic"></div>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cheesy Garlic Bread</div>
+        <div class="menu-card-desc">Freshly baked buttery garlic bread loaded with stringy mozzarella.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹100 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-card reveal reveal-delay-1" data-cat="snack">
+      <div class="menu-card-img">
+        <div class="food-visual-snack"></div>
+        <span class="menu-card-badge">⚡ Quick Bite</span>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Loaded Fries</div>
+        <div class="menu-card-desc">Golden crispy fries topped with cheese sauce, herbs, and a kick of spice.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹80 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-2" data-cat="snack">
+      <div class="menu-card-img">
+        <div class="food-visual-burger"></div>
+        <span class="menu-card-badge" style="background:var(--red); color:white;">🍔 Popular</span>
+        <span class="menu-card-veg non-veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Crispy Chicken Burger</div>
+        <div class="menu-card-desc">Juicy fried chicken patty, fresh slaw, and tangy signature sauce in a brioche bun.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹110 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="menu-card reveal" data-cat="bev">
+      <div class="menu-card-img">
+        <div class="food-visual-bev" style="background:radial-gradient(circle at 50% 50%, #8e44ad 0%, #4a235a 40%, #15051a 100%)"></div>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Thick Cold Coffee</div>
+        <div class="menu-card-desc">Rich, creamy, and blended thick with premium coffee and chocolate swirls.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹70 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-1" data-cat="bev">
+      <div class="menu-card-img">
+        <div class="food-visual-bev"></div>
+        <span class="menu-card-veg veg"></span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Fresh Lime Soda</div>
+        <div class="menu-card-desc">Zesty, bubbly and refreshing — the perfect thirst-quencher.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">₹40 <span>onwards</span></div>
+          <button class="menu-add-btn" onclick="openModal()">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:50px;">
+    <button onclick="openModal()" class="btn-primary reveal" style="display:inline-flex">📞 Get the Full Menu & Order</button>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section id="why">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label reveal">Why Dollar's</div>
+    <h2 class="section-title reveal reveal-delay-1">More Than Just a<br>Pizza Place</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🌾</span>
+      <h3>Fresh Ingredients</h3>
+      <p>Every pizza is made from scratch with fresh dough, real cheese, and daily-sourced toppings.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">💰</span>
+      <h3>Wallet-Friendly</h3>
+      <p>Quality food that doesn't drain your pocket. Great portions at prices that make sense.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">⚡</span>
+      <h3>Quick Service</h3>
+      <p>Hungry now? So are we. Your order is prepared fast without cutting corners on taste.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <span class="why-icon">🛋️</span>
+      <h3>Cozy Ambience</h3>
+      <p>Warm lighting, comfortable seating, chill vibes — a place you'll actually want to stay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews">
+  <div class="reviews-header-row">
+    <div>
+      <div class="section-label reveal">Customer Love</div>
+      <h2 class="section-title reveal reveal-delay-1">People Are Talking</h2>
+    </div>
+    <div class="rating-big reveal">
+      <div class="rating-num">3.9</div>
+      <div class="rating-meta">
+        <div class="rating-stars-big">★★★★☆</div>
+        <div class="rating-count">Based on 242 reviews</div>
+        <span class="trust-badge" style="display:inline-flex">❤️ Loved by Bailhongal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best pizza in Bailhongal, hands down! The chicken pizza was loaded with toppings and the cheese pull was real. Great value for the price.</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-author-name">Rahul M.</div>
+          <div class="review-author-tag">Local Guide · Regular Customer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Came here with my college friends and we all loved it. The place has a really chill vibe and the food comes out fast. The loaded fries were amazing.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#2980b9">P</div>
+        <div>
+          <div class="review-author-name">Priya S.</div>
+          <div class="review-author-tag">Student · First Timer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Affordable and tasty — a rare combo. Took my kids here for a weekend treat and they couldn't stop talking about the pizza. Definitely coming back.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#27ae60">A</div>
+        <div>
+          <div class="review-author-name">Asha K.</div>
+          <div class="review-author-tag">Parent · Weekend Regular</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Quick service and consistent taste. I've been ordering from here for months and they never disappoint. Delivery is always on time too.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#8e44ad">V</div>
+        <div>
+          <div class="review-author-name">Vijay N.</div>
+          <div class="review-author-tag">Office Worker · Delivery Fan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq">
+  <div style="text-align:center; max-width:800px; margin:0 auto;">
+    <div class="section-label reveal">Got Questions?</div>
+    <h2 class="section-title reveal reveal-delay-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-container">
+    <details class="faq-item reveal">
+      <summary>Do you deliver everywhere in Bailhongal?</summary>
+      <p>Yes! We offer home delivery within a 5km radius of S R Circle. Just give us a call or text us on WhatsApp to place your order and share your location.</p>
+    </details>
+    <details class="faq-item reveal reveal-delay-1">
+      <summary>Are vegetarian and non-vegetarian items prepared separately?</summary>
+      <p>Absolutely. We maintain strict hygiene protocols and ensure that vegetarian and non-vegetarian foods are prepared using separate utensils and prep areas.</p>
+    </details>
+    <details class="faq-item reveal reveal-delay-2">
+      <summary>Do you accept bulk or party orders?</summary>
+      <p>We love catering to parties! Whether it's a birthday, college event, or a family get-together, we've got you covered. Please contact us at least 24 hours in advance for bulk orders to ensure everything is perfect.</p>
+    </details>
+    <details class="faq-item reveal reveal-delay-3">
+      <summary>What payment methods do you accept?</summary>
+      <p>We accept Cash, UPI (PhonePe, Google Pay, Paytm), and all major Credit/Debit cards at the outlet. For home delivery, you can pay via UPI or Cash on Delivery.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label reveal">The Experience</div>
+    <h2 class="section-title reveal reveal-delay-1">A Feast for the Eyes<br>Before the Stomach</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item wide reveal g1">
+      <div class="gallery-inner">🍕</div>
+      <div class="gallery-overlay"><span>Our Signature Pizza</span></div>
+    </div>
+    <div class="gallery-item reveal g2" style="height:auto">
+      <div class="gallery-inner" style="height:240px">🍔</div>
+      <div class="gallery-overlay"><span>Crispy Burgers</span></div>
+    </div>
+    <div class="gallery-item reveal g3" style="height:auto">
+      <div class="gallery-inner" style="height:240px">🥤</div>
+      <div class="gallery-overlay"><span>Cool Beverages</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1 g4">
+      <div class="gallery-inner">🍟</div>
+      <div class="gallery-overlay"><span>Golden Snacks</span></div>
+    </div>
+    <div class="gallery-item wide reveal reveal-delay-2 g5">
+      <div class="gallery-inner">🥪</div>
+      <div class="gallery-overlay"><span>Fresh Sandwiches</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3 g6">
+      <div class="gallery-inner">🌿</div>
+      <div class="gallery-overlay"><span>Pure Veg Options</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label reveal">How We Serve You</div>
+    <h2 class="section-title reveal reveal-delay-1">Your Way, Always</h2>
+    <p class="section-desc reveal reveal-delay-2">Whatever your preference, we've got a way to get hot food to you.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🪑</div>
+      <h3>Dine-In</h3>
+      <p>Comfortable casual seating in a warm, welcoming space. Come in, sit back, and enjoy.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🛍️</div>
+      <h3>Takeaway</h3>
+      <p>In a hurry? Order, pick it up fresh, and go. Quick, easy, no hassle.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">🛵</div>
+      <h3>Home Delivery</h3>
+      <p>Hot food delivered to your door. Call us or WhatsApp and we'll take care of the rest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA SECTION ─── -->
+<section id="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Don't Wait</div>
+    <h2>Hungry?<br><em>Let's Fix That.</em></h2>
+    <p>Hot pizzas, crispy snacks, and quick bites — ready in minutes. Call us or walk in, we're open till 10 PM daily.</p>
+    <div class="cta-btns">
+      <a href="tel:+919535583925" class="btn-white">📞 Call +91 95355 83925</a>
+      <a href="https://wa.me/919535583925?text=Hi! I want to place an order" target="_blank" class="btn-outline-white">💬 WhatsApp Us</a>
+    </div>
+    <p class="cta-note">Open Daily · Closes at 10:00 PM · Dine-In | Takeaway | Delivery</p>
+  </div>
+</section>
+
+<!-- ─── LOCATION & CONTACT ─── -->
+<section id="location">
+  <div class="location-grid">
+    <div class="location-info">
+      <div class="section-label reveal">Find Us</div>
+      <h3 class="reveal reveal-delay-1">Visit Dollar's Pizza</h3>
+      <p class="sub reveal reveal-delay-1">Right in the heart of Bailhongal — easy to find, hard to forget.</p>
+
+      <div class="info-item reveal reveal-delay-2">
+        <div class="info-icon">📍</div>
+        <div class="info-item-text">
+          <div class="label">Address</div>
+          <div class="value">Walli Complex, S R Circle, Near Sangolli Rayanna Park,<br>Opp. Rani Chennamma Samadi Mahadwara,<br>Bailhongal, Karnataka 591102</div>
+        </div>
+      </div>
+
+      <div class="info-item reveal reveal-delay-2">
+        <div class="info-icon">📞</div>
+        <div class="info-item-text">
+          <div class="label">Phone / WhatsApp</div>
+          <a href="tel:+919535583925" class="value" style="color:var(--red);font-weight:600;text-decoration:none;font-size:1.05rem">+91 95355 83925</a>
+        </div>
+      </div>
+
+      <div class="info-item reveal reveal-delay-3">
+        <div class="info-icon">🕐</div>
+        <div class="info-item-text">
+          <div class="label">Working Hours</div>
+          <div class="value">
+            <div class="hours-row"><span class="day">Monday – Sunday</span><span class="time">Open – 10:00 PM</span></div>
+          </div>
+          <span class="open-now"><span class="open-dot"></span>Open Now</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="location-right reveal reveal-delay-2">
+      <div class="location-map-box">
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-pin">
+            <div class="map-pin-head"><span>🍕</span></div>
+            <div class="map-pin-line"></div>
+          </div>
+          <div class="map-label">
+            <strong>Dollar's Pizza</strong><br>
+            Walli Complex, S R Circle<br>Bailhongal, Karnataka
+          </div>
+          <div class="map-actions">
+            <a href="https://maps.google.com/?daddr=Walli+Complex+SR+Circle+Bailhongal+Karnataka" target="_blank" class="map-btn primary-map">🧭 Get Directions</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form for Party Orders -->
+      <div class="contact-form-box">
+        <h4>Inquire for Party Orders</h4>
+        <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! We will contact you shortly.'); this.reset();">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Phone Number" required>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Event details (Date, No. of people, etc.)" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-circle">🍕</div>
+        <span class="logo-name">Dollar's <span>Pizza</span></span>
+      </div>
+      <p class="footer-tagline">Freshly Baked. Comfort Served. Your neighbourhood pizza destination in Bailhongal since the very beginning, crafting smiles one slice at a time.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="tel:+919535583925" title="Call Us">📞</a>
+        <a class="social-btn" href="https://wa.me/919535583925" target="_blank" title="WhatsApp">💬</a>
+        <a class="social-btn" href="https://maps.google.com/?q=Dollar's+Pizza+Bailhongal" target="_blank" title="Find on Map">📍</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <div class="footer-contact-item">
+        <span class="ico">📞</span>
+        <a href="tel:+919535583925">+91 95355 83925</a>
+      </div>
+      <div class="footer-contact-item">
+        <span class="ico">📍</span>
+        <span>Walli Complex, S R Circle,<br>Bailhongal – 591102</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="ico">🕐</span>
+        <span>Open Daily · Till 10 PM</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Dollar's Pizza, Bailhongal. All rights reserved.</p>
+    <p class="made">Built for the love of good pizza 🍕</p>
+  </div>
+</footer>
+
+<script>
+  // ─── PRELOADER ───
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('preloader-hidden');
+    }, 600);
+  });
+
+  // ─── NAVBAR SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if(window.scrollY > 60) {
+      nav.style.background = 'rgba(14, 9, 5, 0.9)';
+      nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+    } else {
+      nav.style.background = 'rgba(26, 18, 8, 0.75)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // ─── HAMBURGER ───
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ─── MENU FILTER ───
+  function filterMenu(btn, cat) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+        card.style.animation = 'fadeUp 0.4s ease both';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // ─── MODAL CONTROLS ───
+  function openModal() {
+    document.getElementById('orderModal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('orderModal').classList.remove('active');
+  }
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById('orderModal');
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── SMOOTH NAV LINKS ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
